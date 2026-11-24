@@ -42,6 +42,7 @@ import org.opentripplanner.core.model.id.FeedScopedId;
 import org.opentripplanner.ext.fares.model.FareRuleSet;
 import org.opentripplanner.ext.fares.service.gtfs.GtfsFaresService;
 import org.opentripplanner.ext.fares.service.gtfs.v1.DefaultFareService;
+import org.opentripplanner.ext.rawgtfs.model.RawGtfsValues;
 import org.opentripplanner.framework.graphql.CountedConnection;
 import org.opentripplanner.framework.graphql.SimpleCountedListConnection;
 import org.opentripplanner.graph_builder.issue.api.DataImportIssueStore;
@@ -84,6 +85,7 @@ import org.opentripplanner.transit.model.timetable.Trip;
 import org.opentripplanner.transit.model.timetable.TripOnServiceDate;
 import org.opentripplanner.transit.service.TransitService;
 import org.opentripplanner.updater.trip.gtfs.GtfsRealtimeFuzzyTripMatcher;
+import org.opentripplanner.utils.collection.ListUtils;
 import org.opentripplanner.utils.time.ServiceDateUtils;
 
 public class QueryTypeImpl implements GraphQLDataFetchers.GraphQLQueryType {
@@ -596,6 +598,38 @@ public class QueryTypeImpl implements GraphQLDataFetchers.GraphQLQueryType {
       RouteRequest request = RouteRequestMapper.toRouteRequest(environment, context);
       return getPlanResult(context, request);
     };
+  }
+
+  @Override
+  public DataFetcher<Iterable<Iterable<String>>> rawGtfsRows() {
+    return environment -> {
+      var args = new GraphQLTypes.GraphQLQueryTypeRawGtfsRowsArgs(environment.getArguments());
+      var service = environment.<GtfsGraphQLRequestContext>getContext().rawGtfsService();
+      if (service == null) {
+        return List.of();
+      }
+      return service
+        .findRawValues(
+          args.getGraphQLFeedId(),
+          args.getGraphQLFileName(),
+          ListUtils.ofIterable(args.getGraphQLColumns())
+        )
+        .stream()
+        .map(QueryTypeImpl::rawGtfsRowValues)
+        ::iterator;
+    };
+  }
+
+  /**
+   * A column that does not exist in the file, or is missing in the row, is returned as an empty
+   * value.
+   */
+  private static Iterable<String> rawGtfsRowValues(RawGtfsValues row) {
+    return row
+      .values()
+      .stream()
+      .map(value -> Objects.requireNonNullElse(value, ""))
+      .toList();
   }
 
   @Override

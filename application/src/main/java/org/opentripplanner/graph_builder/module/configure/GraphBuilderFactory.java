@@ -16,6 +16,9 @@ import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayRepository;
 import org.opentripplanner.ext.empiricaldelay.configure.EmpiricalDelayGraphBuilderModule;
 import org.opentripplanner.ext.empiricaldelay.internal.graphbuilder.EmpiricalDelayGraphBuilder;
 import org.opentripplanner.ext.flex.AreaStopsToVerticesMapper;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
+import org.opentripplanner.ext.rawgtfs.configure.RawGtfsGraphBuilderModule;
+import org.opentripplanner.ext.rawgtfs.internal.graphbuilder.RawGtfsGraphBuilder;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationModule;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationRepository;
 import org.opentripplanner.ext.taxi.TaxiRepository;
@@ -69,6 +72,7 @@ import org.opentripplanner.transit.transfer.regular.RegularTransferBuildReposito
     EdgeNamerModule.class,
     EmissionGraphBuilderModule.class,
     TaxiGraphBuilderModule.class,
+    RawGtfsGraphBuilderModule.class,
     EmpiricalDelayGraphBuilderModule.class,
     VehicleRentalGeofencingModule.class,
     GraphBuilderModule.class,
@@ -108,6 +112,9 @@ public interface GraphBuilderFactory {
 
   @Nullable
   TaxiGraphBuilder taxiGraphBuilder();
+
+  @Nullable
+  RawGtfsGraphBuilder rawGtfsGraphBuilder();
 
   @Nullable
   EmpiricalDelayGraphBuilder empiricalDelayGraphBuilder();
@@ -186,6 +193,9 @@ public interface GraphBuilderFactory {
 
     @BindsInstance
     Builder taxiRepository(@Nullable TaxiRepository taxiRepository);
+
+    @BindsInstance
+    Builder rawGtfsRepository(@Nullable RawGtfsRepository rawGtfsRepository);
 
     @BindsInstance
     Builder empiricalDelayRepository(@Nullable EmpiricalDelayRepository empiricalDelayRepository);

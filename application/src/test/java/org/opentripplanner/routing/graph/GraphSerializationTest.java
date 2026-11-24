@@ -89,6 +89,7 @@ class GraphSerializationTest {
       null,
       null,
       null,
+      null,
       new GtfsFareServiceFactory()
     ).save(new FileDataSource(file, FileType.GRAPH));
   }

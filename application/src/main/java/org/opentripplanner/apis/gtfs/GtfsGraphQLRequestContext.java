@@ -1,6 +1,8 @@
 package org.opentripplanner.apis.gtfs;
 
 import graphql.schema.GraphQLSchema;
+import org.jspecify.annotations.Nullable;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.place.NearbyPlaceFinder;
 import org.opentripplanner.place.NearbyStopFinder;
 import org.opentripplanner.place.api.NearbyStop;
@@ -61,4 +63,8 @@ public interface GtfsGraphQLRequestContext {
 
   /** Shared by every data fetcher that refetches an itinerary from a client-supplied id. */
   RefetchItineraryService refetchItineraryService();
+
+  /** The raw GTFS data, or {@code null} if the {@code RawGtfs} sandbox feature is turned off. */
+  @Nullable
+  RawGtfsService rawGtfsService();
 }

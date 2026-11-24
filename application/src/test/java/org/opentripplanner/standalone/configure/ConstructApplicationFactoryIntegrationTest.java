@@ -19,6 +19,8 @@ import org.opentripplanner.ext.carpooling.routing.RoutableCarpoolTripResolver;
 import org.opentripplanner.ext.emission.EmissionRepository;
 import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayRepository;
 import org.opentripplanner.ext.geocoder.LuceneIndex;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.ext.sorlandsbanen.SorlandsbanenNorwayService;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationRepository;
 import org.opentripplanner.ext.taxi.TaxiRepository;
@@ -113,6 +115,8 @@ class ConstructApplicationFactoryIntegrationTest {
     of(EmissionRepository.class),
     of(EmpiricalDelayRepository.class),
     of(LuceneIndex.class),
+    of(RawGtfsRepository.class),
+    of(RawGtfsService.class),
     of(RoutableCarpoolTripResolver.class),
     of(SorlandsbanenNorwayService.class),
     of(StopConsolidationRepository.class),
