@@ -13,6 +13,7 @@ import org.opentripplanner.ext.carpooling.CarpoolingRepository;
 import org.opentripplanner.ext.carpooling.corridor.RoutableCarpoolTripResolver;
 import org.opentripplanner.ext.emission.EmissionRepository;
 import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayRepository;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationRepository;
 import org.opentripplanner.ext.taxi.TaxiRepository;
 import org.opentripplanner.framework.application.LogMDCSupport;
@@ -122,6 +123,7 @@ public class ConstructApplication {
     DataImportIssueSummary issueSummary,
     @Nullable EmissionRepository emissionRepository,
     @Nullable TaxiRepository taxiRepository,
+    @Nullable RawGtfsRepository rawGtfsRepository,
     @Nullable EmpiricalDelayRepository empiricalDelayRepository,
     VehicleParkingRepository vehicleParkingRepository,
     @Nullable StopConsolidationRepository stopConsolidationRepository,
@@ -177,6 +179,7 @@ public class ConstructApplication {
       .vehicleParkingRepository(vehicleParkingRepository)
       .emissionRepository(emissionRepository)
       .taxiRepository(taxiRepository)
+      .rawGtfsRepository(rawGtfsRepository)
       .empiricalDelayRepository(empiricalDelayRepository)
       .dataImportIssueSummary(issueSummary)
       .stopConsolidationRepository(stopConsolidationRepository)
@@ -235,6 +238,7 @@ public class ConstructApplication {
       factory.vehicleParkingRepository(),
       factory.emissionRepository(),
       factory.taxiRepository(),
+      factory.rawGtfsRepository(),
       factory.empiricalDelayRepository(),
       factory.stopConsolidationRepository(),
       cli.doLoadStreetGraph(),
@@ -469,6 +473,11 @@ public class ConstructApplication {
   @Nullable
   public TaxiRepository taxiRepository() {
     return factory.taxiRepository();
+  }
+
+  @Nullable
+  public RawGtfsRepository rawGtfsRepository() {
+    return factory.rawGtfsRepository();
   }
 
   public StreetDetailsRepository streetDetailsRepository() {
