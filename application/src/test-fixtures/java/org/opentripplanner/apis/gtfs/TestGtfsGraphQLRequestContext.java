@@ -1,6 +1,8 @@
 package org.opentripplanner.apis.gtfs;
 
 import graphql.schema.GraphQLSchema;
+import org.jspecify.annotations.Nullable;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.place.NearbyPlaceFinder;
 import org.opentripplanner.place.NearbyStopFinder;
 import org.opentripplanner.routing.api.RoutingService;
@@ -29,5 +31,40 @@ public record TestGtfsGraphQLRequestContext(
   GraphQLSchema schema,
   NearbyPlaceFinder nearbyPlaceFinder,
   NearbyStopFinder nearbyStopFinder,
-  RouteRequest defaultRouteRequest
-) implements GtfsGraphQLRequestContext {}
+  RouteRequest defaultRouteRequest,
+  @Nullable RawGtfsService rawGtfsService
+) implements GtfsGraphQLRequestContext {
+  /**
+   * Create a context without the services of sandbox features.
+   */
+  public TestGtfsGraphQLRequestContext(
+    RoutingService routingService,
+    TransitService transitService,
+    TransitAlertService transitAlertService,
+    RegularTransferService transferService,
+    FareService fareService,
+    VehicleRentalService vehicleRentalService,
+    VehicleParkingService vehicleParkingService,
+    RealtimeVehicleService realTimeVehicleService,
+    GraphQLSchema schema,
+    NearbyPlaceFinder nearbyPlaceFinder,
+    NearbyStopFinder nearbyStopFinder,
+    RouteRequest defaultRouteRequest
+  ) {
+    this(
+      routingService,
+      transitService,
+      transitAlertService,
+      transferService,
+      fareService,
+      vehicleRentalService,
+      vehicleParkingService,
+      realTimeVehicleService,
+      schema,
+      nearbyPlaceFinder,
+      nearbyStopFinder,
+      defaultRouteRequest,
+      null
+    );
+  }
+}

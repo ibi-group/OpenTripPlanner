@@ -112,6 +112,14 @@ public class CsvRecordReader implements AutoCloseable {
   }
 
   /**
+   * All values of the current record, in file order. The number of values may differ from the
+   * number of headers if the record is malformed.
+   */
+  public List<String> values() {
+    return List.of(values);
+  }
+
+  /**
    * The values of the current record joined by commas. This is an approximation of the input line,
    * intended for log and error messages; quotes are not preserved.
    */

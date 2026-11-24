@@ -1,7 +1,9 @@
 package org.opentripplanner.standalone.configure;
 
 import graphql.schema.GraphQLSchema;
+import org.jspecify.annotations.Nullable;
 import org.opentripplanner.apis.gtfs.GtfsGraphQLRequestContext;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.place.NearbyPlaceFinder;
 import org.opentripplanner.place.NearbyStopFinder;
 import org.opentripplanner.place.nearbystopfinder.StraightLineNearbyStopFinder;
@@ -97,5 +99,11 @@ final class DaggerGtfsGraphQLRequestContext implements GtfsGraphQLRequestContext
   @Override
   public RouteRequest defaultRouteRequest() {
     return factory.defaultRouteRequest();
+  }
+
+  @Override
+  @Nullable
+  public RawGtfsService rawGtfsService() {
+    return factory.rawGtfsService();
   }
 }

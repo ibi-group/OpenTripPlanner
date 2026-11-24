@@ -4,6 +4,7 @@ import org.jspecify.annotations.Nullable;
 import org.opentripplanner.datastore.api.DataSource;
 import org.opentripplanner.ext.emission.EmissionRepository;
 import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayRepository;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationRepository;
 import org.opentripplanner.ext.taxi.TaxiRepository;
 import org.opentripplanner.graph_builder.GraphBuilderDataSources;
@@ -72,6 +73,7 @@ public class LoadApplication {
       obj.issueSummary,
       obj.emissionRepository,
       obj.taxiRepository,
+      obj.rawGtfsRepository,
       obj.empiricalDelayRepository,
       obj.stopConsolidationRepository,
       obj.streetRepository,
@@ -93,6 +95,7 @@ public class LoadApplication {
       DataImportIssueSummary.empty(),
       factory.emptyEmissionsDataModel(),
       factory.emptyTaxiRepository(),
+      factory.emptyRawGtfsRepository(),
       factory.emptyEmpiricalDelayRepository(),
       factory.emptyStopConsolidationRepository(),
       factory.emptyStreetRepository(),
@@ -123,6 +126,7 @@ public class LoadApplication {
     DataImportIssueSummary issueSummary,
     @Nullable EmissionRepository emissionRepository,
     @Nullable TaxiRepository taxiRepository,
+    @Nullable RawGtfsRepository rawGtfsRepository,
     @Nullable EmpiricalDelayRepository empiricalDelayRepository,
     @Nullable StopConsolidationRepository stopConsolidationRepository,
     StreetRepository streetRepository,
@@ -142,6 +146,7 @@ public class LoadApplication {
       issueSummary,
       emissionRepository,
       taxiRepository,
+      rawGtfsRepository,
       empiricalDelayRepository,
       parkingRepository,
       stopConsolidationRepository,

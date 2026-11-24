@@ -10,6 +10,7 @@ import org.jspecify.annotations.Nullable;
 import org.opentripplanner.core.model.deduplicator.DeduplicatorService;
 import org.opentripplanner.ext.emission.EmissionRepository;
 import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayRepository;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationRepository;
 import org.opentripplanner.ext.taxi.TaxiRepository;
 import org.opentripplanner.framework.application.OTPFeature;
@@ -94,6 +95,7 @@ public class GraphBuilder implements Runnable {
     VehicleParkingRepository vehicleParkingService,
     @Nullable EmissionRepository emissionRepository,
     @Nullable TaxiRepository taxiRepository,
+    @Nullable RawGtfsRepository rawGtfsRepository,
     @Nullable EmpiricalDelayRepository empiricalDelayRepository,
     @Nullable StopConsolidationRepository stopConsolidationRepository,
     boolean loadStreetGraph,
@@ -117,6 +119,7 @@ public class GraphBuilder implements Runnable {
       .stopConsolidationRepository(stopConsolidationRepository)
       .emissionRepository(emissionRepository)
       .taxiRepository(taxiRepository)
+      .rawGtfsRepository(rawGtfsRepository)
       .empiricalDelayRepository(empiricalDelayRepository)
       .fareServiceFactory(fareServiceFactory)
       .dataSources(dataSources)
@@ -134,6 +137,7 @@ public class GraphBuilder implements Runnable {
 
     if (dataSources.hasGtfs()) {
       graphBuilder.addModule(factory.gtfsModule());
+      graphBuilder.addModuleOptional(factory.rawGtfsGraphBuilder(), OTPFeature.RawGtfs);
     }
 
     if (dataSources.hasNetex()) {

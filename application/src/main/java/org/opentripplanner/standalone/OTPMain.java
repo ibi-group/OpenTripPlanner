@@ -161,6 +161,7 @@ public class OTPMain {
         DataImportIssueSummary.combine(graphBuilder.issueSummary(), app.dataImportIssueSummary()),
         app.emissionRepository(),
         app.taxiRepository(),
+        app.rawGtfsRepository(),
         app.empiricalDelayRepository(),
         app.stopConsolidationRepository(),
         app.fareServiceFactory()

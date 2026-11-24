@@ -315,6 +315,7 @@ public class GraphSerializationTest {
       DataImportIssueSummary.empty(),
       emissionRepository,
       null,
+      null,
       empiricalDelayRepository,
       null,
       new GtfsFareServiceFactory()

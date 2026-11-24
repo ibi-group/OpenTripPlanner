@@ -12,6 +12,8 @@ import org.opentripplanner.ext.emission.configure.EmissionRepositoryModule;
 import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayRepository;
 import org.opentripplanner.ext.empiricaldelay.configure.EmpiricalDelayRepositoryModule;
 import org.opentripplanner.ext.fares.configure.FareModule;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
+import org.opentripplanner.ext.rawgtfs.configure.RawGtfsRepositoryModule;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationRepository;
 import org.opentripplanner.ext.stopconsolidation.configure.StopConsolidationRepositoryModule;
 import org.opentripplanner.ext.taxi.TaxiRepository;
@@ -54,6 +56,7 @@ import org.opentripplanner.transit.service.TransitRepository;
     WorldEnvelopeRepositoryModule.class,
     EmissionRepositoryModule.class,
     TaxiRepositoryModule.class,
+    RawGtfsRepositoryModule.class,
     EmpiricalDelayRepositoryModule.class,
     StopConsolidationRepositoryModule.class,
     StreetRepositoryModule.class,
@@ -98,6 +101,9 @@ public interface LoadApplicationFactory {
 
   @Singleton
   TaxiRepository emptyTaxiRepository();
+
+  @Singleton
+  RawGtfsRepository emptyRawGtfsRepository();
 
   @Singleton
   @Nullable

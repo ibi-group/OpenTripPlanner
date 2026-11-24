@@ -1,6 +1,8 @@
 package org.opentripplanner.apis.gtfs;
 
 import graphql.schema.GraphQLSchema;
+import org.jspecify.annotations.Nullable;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.place.NearbyPlaceFinder;
 import org.opentripplanner.place.NearbyStopFinder;
 import org.opentripplanner.routing.api.RoutingService;
@@ -51,4 +53,8 @@ public interface GtfsGraphQLRequestContext {
    * can lead to several GraphQL queries, for example through batch or alias queries.
    */
   RouteRequest defaultRouteRequest();
+
+  /** The raw GTFS data, or {@code null} if the {@code RawGtfs} sandbox feature is turned off. */
+  @Nullable
+  RawGtfsService rawGtfsService();
 }

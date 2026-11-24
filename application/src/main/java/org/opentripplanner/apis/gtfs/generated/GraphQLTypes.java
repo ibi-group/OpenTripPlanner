@@ -4560,6 +4560,45 @@ public class GraphQLTypes {
     }
   }
 
+  public static class GraphQLQueryTypeRawGtfsRowsArgs {
+
+    private List<String> columns;
+    private String feedId;
+    private String fileName;
+
+    public GraphQLQueryTypeRawGtfsRowsArgs(Map<String, Object> args) {
+      if (args != null) {
+        this.columns = (List<String>) args.get("columns");
+        this.feedId = (String) args.get("feedId");
+        this.fileName = (String) args.get("fileName");
+      }
+    }
+
+    public List<String> getGraphQLColumns() {
+      return this.columns;
+    }
+
+    public String getGraphQLFeedId() {
+      return this.feedId;
+    }
+
+    public String getGraphQLFileName() {
+      return this.fileName;
+    }
+
+    public void setGraphQLColumns(List<String> columns) {
+      this.columns = columns;
+    }
+
+    public void setGraphQLFeedId(String feedId) {
+      this.feedId = feedId;
+    }
+
+    public void setGraphQLFileName(String fileName) {
+      this.fileName = fileName;
+    }
+  }
+
   public static class GraphQLQueryTypeRentalVehicleArgs {
 
     private String id;

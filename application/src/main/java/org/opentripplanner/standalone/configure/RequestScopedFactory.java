@@ -14,6 +14,7 @@ import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayService;
 import org.opentripplanner.ext.geocoder.LuceneIndex;
 import org.opentripplanner.ext.ojp.parameters.OjpApiParameters;
 import org.opentripplanner.ext.ojp.parameters.TriasApiParameters;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.routing.api.RoutingService;
 import org.opentripplanner.routing.api.request.RouteRequest;
 import org.opentripplanner.routing.fares.FareService;
@@ -103,6 +104,9 @@ public interface RequestScopedFactory {
   TransmodelGraphQLRequestContext transmodelRequestContext();
 
   GtfsGraphQLRequestContext gtfsRequestContext();
+
+  @Nullable
+  RawGtfsService rawGtfsService();
 
   @Subcomponent.Builder
   interface Builder {

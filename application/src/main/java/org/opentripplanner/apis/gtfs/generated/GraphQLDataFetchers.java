@@ -767,6 +767,7 @@ public class GraphQLDataFetchers {
     public DataFetcher<
       graphql.execution.DataFetcherResult<org.opentripplanner.routing.api.response.RoutingResponse>
     > planConnection();
+    public DataFetcher<Iterable<Iterable<String>>> rawGtfsRows();
     public DataFetcher<VehicleRentalVehicle> rentalVehicle();
     public DataFetcher<Iterable<VehicleRentalVehicle>> rentalVehicles();
     public DataFetcher<Route> route();
