@@ -615,8 +615,7 @@ public class QueryTypeImpl implements GraphQLDataFetchers.GraphQLQueryType {
           ListUtils.ofIterable(args.getGraphQLColumns())
         )
         .stream()
-        .map(QueryTypeImpl::rawGtfsRowValues)
-        ::iterator;
+        .map(QueryTypeImpl::rawGtfsRowValues)::iterator;
     };
   }
 
