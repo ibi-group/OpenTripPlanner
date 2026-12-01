@@ -21,6 +21,7 @@ import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayService;
 import org.opentripplanner.ext.geocoder.LuceneIndex;
 import org.opentripplanner.ext.ojp.parameters.OjpApiParameters;
 import org.opentripplanner.ext.ojp.parameters.TriasApiParameters;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.place.api.NearbyStop;
 import org.opentripplanner.routing.api.RoutingService;
 import org.opentripplanner.routing.api.request.RouteRequest;
@@ -106,6 +107,7 @@ class RequestScopedFactoryIntegrationTest {
   private static final List<DaggerBindingKey> REQUEST_SCOPED = List.of(
     of(GtfsGraphQLRequestContext.class),
     of(RealtimeVehicleService.class),
+    of(RawGtfsService.class),
     of(RefetchItineraryService.class),
     of(RegularTransferCacheReport.class),
     of(RoutingService.class),
