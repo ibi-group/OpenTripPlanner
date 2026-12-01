@@ -27,6 +27,9 @@ import org.opentripplanner.ext.empiricaldelay.configure.EmpiricalDelayServiceMod
 import org.opentripplanner.ext.geocoder.LuceneIndex;
 import org.opentripplanner.ext.geocoder.configure.GeocoderModule;
 import org.opentripplanner.ext.interactivelauncher.configuration.InteractiveLauncherModule;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
+import org.opentripplanner.ext.rawgtfs.configure.RawGtfsServiceModule;
 import org.opentripplanner.ext.ridehailing.configure.RideHailingServicesModule;
 import org.opentripplanner.ext.sorlandsbanen.SorlandsbanenNorwayService;
 import org.opentripplanner.ext.sorlandsbanen.configure.SorlandsbanenNorwayModule;
@@ -100,6 +103,7 @@ import org.opentripplanner.warmup.configure.WarmupModule;
     DataOverlayParameterBindingsModule.class,
     EmissionServiceModule.class,
     TaxiServiceModule.class,
+    RawGtfsServiceModule.class,
     EmpiricalDelayServiceModule.class,
     DeduplicatorServiceModule.class,
     GeocoderModule.class,
@@ -179,6 +183,12 @@ public interface ConstructApplicationFactory {
 
   @Nullable
   TaxiRepository taxiRepository();
+
+  @Nullable
+  RawGtfsRepository rawGtfsRepository();
+
+  @Nullable
+  RawGtfsService rawGtfsService();
 
   StreetDetailsRepository streetDetailsRepository();
 
@@ -269,6 +279,9 @@ public interface ConstructApplicationFactory {
 
     @BindsInstance
     Builder taxiRepository(@Nullable TaxiRepository taxiRepository);
+
+    @BindsInstance
+    Builder rawGtfsRepository(@Nullable RawGtfsRepository rawGtfsRepository);
 
     @BindsInstance
     Builder streetDetailsRepository(StreetDetailsRepository streetDetailsRepository);

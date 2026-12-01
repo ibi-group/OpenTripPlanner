@@ -2164,6 +2164,21 @@ type QueryType {
     "The list of points the itinerary is required to pass through."
     via: [PlanViaLocationInput!]
   ): PlanConnection @async @timingData
+  """
+  Get the raw, unparsed values of selected columns for every row of a file in a GTFS feed. This
+  includes files and columns that OTP does not otherwise use.
+    
+  This is part of the `RawGtfs` sandbox feature. If the feature is turned off, or the feed or file
+  does not exist, an empty list is returned.
+  """
+  rawGtfsRows(
+    "The columns to return, for example `[\"trip_id\", \"branch_code\"]`. A column that does not exist in the file has an empty value."
+    columns: [String!]!,
+    "The OTP feed id of the feed."
+    feedId: String!,
+    "The name of the file in the feed, for example `trips.txt`."
+    fileName: String!
+  ): [[String]!]!
   "Get a single rental vehicle based on its ID, i.e. value of field `vehicleId`"
   rentalVehicle(id: String!): RentalVehicle @timingData
   "Get all rental vehicles"
@@ -5343,7 +5358,7 @@ input PlanTransitModePreferenceInput {
   If present and not null, only trips with one of these distance categories match. Every trip has
   a category, see `DistanceCategory`. Like `replacement`, this further limits the transit mode
   selection, and a trip has to match both. The list must not be empty.
-  
+    
   For example, `(mode: RAIL, distanceCategories: [LOCAL, REGIONAL])` matches all trains except the
   long-distance trains.
   """

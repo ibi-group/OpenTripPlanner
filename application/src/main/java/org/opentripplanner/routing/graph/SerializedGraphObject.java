@@ -19,6 +19,7 @@ import org.jspecify.annotations.Nullable;
 import org.opentripplanner.datastore.api.DataSource;
 import org.opentripplanner.ext.emission.EmissionRepository;
 import org.opentripplanner.ext.empiricaldelay.EmpiricalDelayRepository;
+import org.opentripplanner.ext.rawgtfs.RawGtfsRepository;
 import org.opentripplanner.ext.stopconsolidation.StopConsolidationRepository;
 import org.opentripplanner.ext.taxi.TaxiRepository;
 import org.opentripplanner.framework.application.OtpAppException;
@@ -99,6 +100,7 @@ public class SerializedGraphObject implements Serializable {
   private final int routingTripPatternCounter;
   public final @Nullable EmissionRepository emissionRepository;
   public final @Nullable TaxiRepository taxiRepository;
+  public final @Nullable RawGtfsRepository rawGtfsRepository;
   public final @Nullable EmpiricalDelayRepository empiricalDelayRepository;
   public final FareServiceFactory fareServiceFactory;
   public final StreetRepository streetRepository;
@@ -120,6 +122,7 @@ public class SerializedGraphObject implements Serializable {
     DataImportIssueSummary issueSummary,
     @Nullable EmissionRepository emissionRepository,
     @Nullable TaxiRepository taxiRepository,
+    @Nullable RawGtfsRepository rawGtfsRepository,
     @Nullable EmpiricalDelayRepository empiricalDelayRepository,
     StopConsolidationRepository stopConsolidationRepository,
     FareServiceFactory fareServiceFactory
@@ -140,6 +143,7 @@ public class SerializedGraphObject implements Serializable {
     this.issueSummary = issueSummary;
     this.emissionRepository = emissionRepository;
     this.taxiRepository = taxiRepository;
+    this.rawGtfsRepository = rawGtfsRepository;
     this.empiricalDelayRepository = empiricalDelayRepository;
     this.allTransitSubModes = SubMode.listAllCachedSubModes();
     this.routingTripPatternCounter = RoutingTripPattern.indexCounter();

@@ -1,6 +1,8 @@
 package org.opentripplanner.apis.gtfs;
 
 import graphql.schema.GraphQLSchema;
+import org.jspecify.annotations.Nullable;
+import org.opentripplanner.ext.rawgtfs.RawGtfsService;
 import org.opentripplanner.place.NearbyPlaceFinder;
 import org.opentripplanner.place.NearbyStopFinder;
 import org.opentripplanner.place.api.NearbyStop;
@@ -34,5 +36,44 @@ public record TestGtfsGraphQLRequestContext(
   NearbyPlaceFinder nearbyPlaceFinder,
   NearbyStopFinder nearbyStopFinder,
   RouteRequest defaultRouteRequest,
-  RefetchItineraryService refetchItineraryService
-) implements GtfsGraphQLRequestContext {}
+  RefetchItineraryService refetchItineraryService,
+  @Nullable RawGtfsService rawGtfsService
+) implements GtfsGraphQLRequestContext {
+  /**
+   * Create a context without the services of sandbox features.
+   */
+  public TestGtfsGraphQLRequestContext(
+    RoutingService routingService,
+    TransitService transitService,
+    TransitAlertService transitAlertService,
+    FlexTransferService transferService,
+    RegularTransferRepositorySnapshot<NearbyStop, RouteRequest> regularTransfers,
+    FareService fareService,
+    VehicleRentalService vehicleRentalService,
+    VehicleParkingService vehicleParkingService,
+    RealtimeVehicleService realTimeVehicleService,
+    GraphQLSchema schema,
+    NearbyPlaceFinder nearbyPlaceFinder,
+    NearbyStopFinder nearbyStopFinder,
+    RouteRequest defaultRouteRequest,
+    RefetchItineraryService refetchItineraryService
+  ) {
+    this(
+      routingService,
+      transitService,
+      transitAlertService,
+      transferService,
+      regularTransfers,
+      fareService,
+      vehicleRentalService,
+      vehicleParkingService,
+      realTimeVehicleService,
+      schema,
+      nearbyPlaceFinder,
+      nearbyStopFinder,
+      defaultRouteRequest,
+      refetchItineraryService,
+      null
+    );
+  }
+}
