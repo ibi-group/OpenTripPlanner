@@ -47,15 +47,7 @@ class PathwayEscalatorEdgeTest {
 
   @Test
   void traversal() {
-    var edge = PathwayEscalatorEdge.create(
-      from,
-      to,
-      45,
-      Duration.ofSeconds(60),
-      null,
-      0,
-      0
-    );
+    var edge = PathwayEscalatorEdge.create(from, to, 45, Duration.ofSeconds(60), null, 0, 0);
     var walk = StreetSearchRequest.of().withMode(StreetMode.WALK).build();
     assertEquals(60_000, edge.traverse(new State(from, walk))[0].getTimeDeltaMilliseconds());
 
