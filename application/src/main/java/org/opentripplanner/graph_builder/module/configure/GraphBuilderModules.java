@@ -50,14 +50,14 @@ import org.opentripplanner.osm.OsmProvider;
 import org.opentripplanner.place.api.NearbyStop;
 import org.opentripplanner.routing.api.request.preference.WalkPreferences;
 import org.opentripplanner.routing.fares.FareServiceFactory;
-import org.opentripplanner.service.osminfo.OsmInfoGraphBuildRepository;
-import org.opentripplanner.service.osminfo.OsmInfoGraphBuildService;
-import org.opentripplanner.service.streetdetails.StreetDetailsRepository;
 import org.opentripplanner.service.vehicleparking.VehicleParkingRepository;
 import org.opentripplanner.standalone.config.BuildConfig;
 import org.opentripplanner.street.StreetRepository;
+import org.opentripplanner.street.api.linking.GraphBuildLinker;
 import org.opentripplanner.street.graph.Graph;
-import org.opentripplanner.street.linking.VertexLinker;
+import org.opentripplanner.street.service.osminfo.OsmInfoGraphBuildRepository;
+import org.opentripplanner.street.service.osminfo.OsmInfoGraphBuildService;
+import org.opentripplanner.street.service.streetdetails.StreetDetailsRepository;
 import org.opentripplanner.transfer.configure.StreetTransferFactory;
 import org.opentripplanner.transfer.dataimport.FlexTransferGenerator;
 import org.opentripplanner.transfer.dataimport.RegularTransitTransferGenerator;
@@ -102,8 +102,7 @@ public class GraphBuilderModules {
     StreetRepository streetRepository,
     VehicleParkingRepository vehicleParkingRepository,
     EdgeNamer edgeNamer,
-    DataImportIssueStore issueStore,
-    GraphBuildCacheManager cacheManager
+    DataImportIssueStore issueStore
   ) {
     List<OsmProvider> providers = new ArrayList<>();
     for (ConfiguredDataSource<OsmExtractParameters> osmConfiguredDataSource : dataSources.getOsmConfiguredDataSource()) {
@@ -135,7 +134,6 @@ public class GraphBuilderModules {
       .withBoardingAreaRefTags(config.boardingLocations.refTags())
       .withElevatorRefTags(config.elevatorRefTags)
       .withIncludeOsmStationEntrances(config.osmDefaults.includeOsmStationEntrances())
-      .withCacheManager(cacheManager)
       .withIssueStore(issueStore)
       .build();
   }
@@ -146,7 +144,7 @@ public class GraphBuilderModules {
     Graph graph,
     BuildConfig config,
     TransitRepository transitRepository,
-    VertexLinker linker,
+    GraphBuildLinker linker,
     OsmInfoGraphBuildService osmInfoGraphBuildService,
     DataImportIssueStore issueStore
   ) {
@@ -226,7 +224,7 @@ public class GraphBuilderModules {
     TransitRepository transitRepository,
     TimetableDataImport timetableDataImport,
     DataImportIssueStore issueStore,
-    VertexLinker linker
+    GraphBuildLinker linker
   ) {
     return new StreetLinkerModule(
       graph,
@@ -261,7 +259,7 @@ public class GraphBuilderModules {
     TransitRepository transitRepository,
     TimetableDataImport timetableDataImport,
     DataImportIssueStore issueStore,
-    VertexLinker linker
+    GraphBuildLinker linker
   ) {
     var parameters = IslandPruningParameters.of()
       .withPruningThresholdIslandWithoutStops(
@@ -413,7 +411,7 @@ public class GraphBuilderModules {
   @Singleton
   static DirectTransferAnalyzer provideDirectTransferAnalyzer(
     Graph graph,
-    VertexLinker linker,
+    GraphBuildLinker linker,
     TransitRepository transitRepository,
     DataImportIssueStore issueStore
   ) {
