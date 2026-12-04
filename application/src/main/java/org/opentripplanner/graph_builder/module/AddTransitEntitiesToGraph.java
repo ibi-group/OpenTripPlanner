@@ -4,6 +4,7 @@ import static org.opentripplanner.street.geometry.SphericalDistanceLibrary.dista
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.SetMultimap;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -13,20 +14,21 @@ import org.jspecify.annotations.Nullable;
 import org.opentripplanner.core.model.accessibility.Accessibility;
 import org.opentripplanner.core.model.i18n.NonLocalizedString;
 import org.opentripplanner.model.TransitDataImport;
-import org.opentripplanner.service.streetdetails.StreetDetailsRepository;
-import org.opentripplanner.service.streetdetails.model.Level;
 import org.opentripplanner.street.graph.Graph;
 import org.opentripplanner.street.model.StreetTraversalPermission;
 import org.opentripplanner.street.model.edge.ElevatorAlightEdge;
 import org.opentripplanner.street.model.edge.ElevatorBoardEdge;
 import org.opentripplanner.street.model.edge.ElevatorHopEdge;
 import org.opentripplanner.street.model.edge.PathwayEdge;
+import org.opentripplanner.street.model.edge.PathwayEscalatorEdge;
 import org.opentripplanner.street.model.vertex.ElevatorHopVertex;
 import org.opentripplanner.street.model.vertex.StationElementVertex;
 import org.opentripplanner.street.model.vertex.TransitBoardingAreaVertex;
 import org.opentripplanner.street.model.vertex.TransitEntranceVertex;
 import org.opentripplanner.street.model.vertex.TransitPathwayNodeVertex;
 import org.opentripplanner.street.model.vertex.TransitStopVertex;
+import org.opentripplanner.street.service.streetdetails.StreetDetailsRepository;
+import org.opentripplanner.street.service.streetdetails.model.Level;
 import org.opentripplanner.streetadapter.VertexFactory;
 import org.opentripplanner.transit.model.basic.TransitMode;
 import org.opentripplanner.transit.model.network.TripPattern;
@@ -190,6 +192,11 @@ public class AddTransitEntitiesToGraph {
             .filter(l -> l > 0)
             .orElseGet(() -> distance(fromVertex.getCoordinate(), toVertex.getCoordinate()));
 
+          if (pathway.getPathwayMode() == PathwayMode.ESCALATOR) {
+            createEscalatorEdges(pathway, fromVertex, toVertex, distance);
+            continue;
+          }
+
           PathwayEdge.createPathwayEdge(
             fromVertex,
             toVertex,
@@ -221,6 +228,42 @@ public class AddTransitEntitiesToGraph {
           LOG.warn("The 'toVertex' is missing for pathway to stop {}", pathway.getToStop());
         }
       }
+    }
+  }
+
+  /**
+   * Create escalator edges from a pathway. If the pathway has no traversal time, the time is
+   * computed from the distance and the escalator speed of the request. A bidirectional pathway
+   * gets a reverse edge with the reverse signpost and negated stair count and slope, matching
+   * what is done for regular pathway edges.
+   */
+  private static void createEscalatorEdges(
+    Pathway pathway,
+    StationElementVertex fromVertex,
+    StationElementVertex toVertex,
+    double distance
+  ) {
+    Duration duration =
+      pathway.getTraversalTime() > 0 ? Duration.ofSeconds(pathway.getTraversalTime()) : null;
+    PathwayEscalatorEdge.create(
+      fromVertex,
+      toVertex,
+      distance,
+      duration,
+      NonLocalizedString.ofNullable(pathway.getSignpostedAs()),
+      pathway.getStairCount(),
+      pathway.getSlope()
+    );
+    if (pathway.isBidirectional()) {
+      PathwayEscalatorEdge.create(
+        toVertex,
+        fromVertex,
+        distance,
+        duration,
+        NonLocalizedString.ofNullable(pathway.getReverseSignpostedAs()),
+        -1 * pathway.getStairCount(),
+        -1 * pathway.getSlope()
+      );
     }
   }
 

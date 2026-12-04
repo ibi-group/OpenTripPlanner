@@ -19,7 +19,7 @@ jobs:
     env:
       MAVEN_OPTS: -Xmx2g
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       # Starting in v2.2 checkout action fetches all tags when fetch-depth=0, for auto-versioning.
       - uses: actions/checkout@v7

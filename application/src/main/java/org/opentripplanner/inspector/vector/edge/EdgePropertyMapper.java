@@ -12,9 +12,6 @@ import java.util.Collection;
 import java.util.List;
 import org.opentripplanner.apis.support.mapping.PropertyMapper;
 import org.opentripplanner.inspector.vector.KeyValue;
-import org.opentripplanner.service.streetdetails.StreetDetailsService;
-import org.opentripplanner.service.streetdetails.model.InclinedEdgeLevelInfo;
-import org.opentripplanner.service.streetdetails.model.Level;
 import org.opentripplanner.street.model.StreetTraversalPermission;
 import org.opentripplanner.street.model.edge.Edge;
 import org.opentripplanner.street.model.edge.ElevatorAlightEdge;
@@ -22,8 +19,12 @@ import org.opentripplanner.street.model.edge.ElevatorBoardEdge;
 import org.opentripplanner.street.model.edge.ElevatorHopEdge;
 import org.opentripplanner.street.model.edge.EscalatorEdge;
 import org.opentripplanner.street.model.edge.PathwayEdge;
+import org.opentripplanner.street.model.edge.PathwayEscalatorEdge;
 import org.opentripplanner.street.model.edge.StreetEdge;
 import org.opentripplanner.street.model.vertex.OsmVertex;
+import org.opentripplanner.street.service.streetdetails.StreetDetailsService;
+import org.opentripplanner.street.service.streetdetails.model.InclinedEdgeLevelInfo;
+import org.opentripplanner.street.service.streetdetails.model.Level;
 import org.opentripplanner.utils.collection.ListUtils;
 
 public class EdgePropertyMapper extends PropertyMapper<Edge> {
@@ -77,6 +78,14 @@ public class EdgePropertyMapper extends PropertyMapper<Edge> {
         kv("stairCount", e.getStairCount()),
         kv("signpostedAs", e.signpostedAs()),
         kv("stairs", e.isStairs())
+      );
+      case PathwayEscalatorEdge e -> List.of(
+        kv("name", e.getName()),
+        kv("distance", e.getDistanceMeters()),
+        kv("duration", e.getDuration().map(Duration::toString).orElse(null)),
+        kv("stairCount", e.stairCount()),
+        kv("slope", e.slope()),
+        kv("signpostedAs", e.signpostedAs())
       );
       default -> List.of();
     };
