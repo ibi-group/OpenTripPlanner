@@ -16,7 +16,16 @@ GTFS and OpenStreetMap). It applies real-time updates and alerts with immediate 
 clients, finding itineraries that account for disruptions and service changes.
 
 Note that this branch contains **OpenTripPlanner 2**, the second major version of OTP, which has
-been under development since 2018. The latest version of OTP is v2.5.0, released in March 2024.
+been under development since 2018. This branch forks OTP 2.7.0 from November 2024 and adds:
+- Mobility-profile-based routing for pedestrians using a variety of mobility aids 
+  (wheelchairs, strollers, canes)
+- Impedance-based routing with real-time updates (forces routing on sidewalks),
+  in part based on the work by Dr. Randall Guensler et al., such as
+  [Sidewalk Survey Implementation for the \[US\] Southeast Region](https://stride.ce.ufl.edu/wp-content/uploads/sites/153/2017/03/STRIDE-Sidewalk-Survey-Final-Report-062817-FINAL.pdf)
+  or [An assessment of pedestrian infrastructure quality and the effect on travel time and mobility for users with physical limitations](https://repository.gatech.edu/entities/publication/c522724c-4aad-4e17-8108-ad99c7970ebf)
+- Sidewalk and crosswalk naming improvements for turn-by-turn directions.
+
+For latest OTP 2.x updates, please refer to the [upstream OTP repository](https://github.com/opentripplanner/OpenTripPlanner).
 
 If you do not want to use this version, please switch to the final 1.x release
 tag `v1.5.0` or the `dev-1.x` branch.
