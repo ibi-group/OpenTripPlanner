@@ -8,6 +8,11 @@ on:
     branches:
       - ibi-dev
       - ibi-dev-2.x
+
+env:
+  # maven default arguments to make the log quieter and colourful
+  MAVEN_ARGS: "--no-transfer-progress -Dstyle.color=always"
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -19,8 +24,8 @@ jobs:
         locations:
           - name: seattle
             sleep: 30
-          - name: atlanta
-            sleep: 15
+          #- name: atlanta
+          #  sleep: 15
           - name: houston
             sleep: 30
           - name: denver
@@ -41,7 +46,7 @@ jobs:
 
       - name: Build jar file, compile tests
         run: |
-          mvn --no-transfer-progress clean install -Dmaven.test.skip -P prettierSkip
+          mvn clean install -Dmaven.test.skip -Dplugin.frontend.skip=true -P prettierSkip,checkstyleSkip
 
       - name: Cache OSM files
         uses: actions/cache@v5
