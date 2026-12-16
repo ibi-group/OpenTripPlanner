@@ -1,10 +1,13 @@
 package org.opentripplanner.framework.csv;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.databind.MappingIterator;
 import tools.jackson.databind.ObjectReader;
 import tools.jackson.dataformat.csv.CsvMapper;
@@ -16,8 +19,7 @@ import tools.jackson.dataformat.csv.CsvSchema;
  * record by column name. The first record is the header. Spaces around values are trimmed and
  * empty lines are skipped.
  * <p>
- * Bytes that are not valid in the detected encoding cause a {@link
- * tools.jackson.core.JacksonException} when the record containing them is read.
+ * Bytes that are not valid in the detected encoding are ignored.
  * <p>
  * This is a thin layer on top of the Jackson CSV module, so that OTP code does not depend directly
  * on a particular CSV library.
@@ -47,18 +49,27 @@ public class CsvRecordReader implements AutoCloseable {
 
   /**
    * Read CSV from the given stream. The encoding (UTF-8, UTF-16 or UTF-32) is detected
-   * automatically. The stream is closed by {@link #close()}.
+   * automatically and bytes which are invalid in that encoding are ignored. The stream is closed by
+   * {@link #close()}.
    */
   public static CsvRecordReader of(InputStream input) {
-    return new CsvRecordReader(READER.readValues(input));
+    try {
+      return new CsvRecordReader(READER.readValues(LenientTextDecoder.decode(input)));
+    } catch (IOException e) {
+      throw JacksonIOException.construct(e);
+    }
   }
 
   /**
    * Read CSV from the given file. The encoding (UTF-8, UTF-16 or UTF-32) is detected
-   * automatically.
+   * automatically and bytes which are invalid in that encoding are ignored.
    */
   public static CsvRecordReader of(File file) {
-    return new CsvRecordReader(READER.readValues(file));
+    try {
+      return of(new FileInputStream(file));
+    } catch (IOException e) {
+      throw JacksonIOException.construct(e);
+    }
   }
 
   /** Read CSV from the given text, useful in tests. */
@@ -112,6 +123,14 @@ public class CsvRecordReader implements AutoCloseable {
       return "";
     }
     return values[index];
+  }
+
+  /**
+   * All values of the current record, in file order. The number of values may differ from the
+   * number of headers if the record is malformed.
+   */
+  public List<String> values() {
+    return List.of(values);
   }
 
   /**

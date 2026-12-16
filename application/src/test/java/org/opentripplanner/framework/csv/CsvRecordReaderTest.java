@@ -6,9 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import tools.jackson.core.JacksonException;
 
 class CsvRecordReaderTest {
@@ -90,28 +93,52 @@ class CsvRecordReaderTest {
     }
   }
 
-  @Test
-  void skipByteOrderMark() {
-    byte[] bytes = "\uFEFFname\nTromsø\n".getBytes(StandardCharsets.UTF_8);
+  @ParameterizedTest
+  @ValueSource(strings = { "UTF-8", "UTF-16BE", "UTF-16LE", "UTF-32BE", "UTF-32LE" })
+  void detectEncoding(String charsetName) {
+    byte[] bytes = "id,name\n1,Tromsø\n".getBytes(Charset.forName(charsetName));
     try (var subject = CsvRecordReader.of(new ByteArrayInputStream(bytes))) {
       subject.readHeaders();
-      assertEquals(List.of("name"), subject.headers());
+      subject.readRecord();
+      assertEquals("Tromsø", subject.get("name"));
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = { "UTF-8", "UTF-16BE", "UTF-16LE", "UTF-32BE", "UTF-32LE" })
+  void skipByteOrderMark(String charsetName) {
+    byte[] bytes = "\uFEFFid,name\n1,Tromsø\n".getBytes(Charset.forName(charsetName));
+    try (var subject = CsvRecordReader.of(new ByteArrayInputStream(bytes))) {
+      subject.readHeaders();
+      assertEquals(List.of("id", "name"), subject.headers());
       subject.readRecord();
       assertEquals("Tromsø", subject.get("name"));
     }
   }
 
   @Test
-  void malformedUtf8ThrowsJacksonException() {
-    byte[] bytes = "id,name\n1,Østfold\n".getBytes(StandardCharsets.ISO_8859_1);
-    assertThrows(JacksonException.class, () -> readName(bytes));
-  }
-
-  private static String readName(byte[] bytes) {
+  void ignoreInvalidUtf8() {
+    // In Windows-1252 the curly quotes are encoded as 0x93 and 0x94, which are invalid in UTF-8
+    byte[] bytes = "id,name\n1,\"The \u201CBig\u201D stop\"\n2,Bergen\n".getBytes(
+      Charset.forName("windows-1252")
+    );
     try (var subject = CsvRecordReader.of(new ByteArrayInputStream(bytes))) {
       subject.readHeaders();
-      subject.readRecord();
-      return subject.get("name");
+      assertTrue(subject.readRecord());
+      assertEquals("The Big stop", subject.get("name"));
+      assertTrue(subject.readRecord());
+      assertEquals("Bergen", subject.get("name"));
+      assertFalse(subject.readRecord());
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = { "", "a", "ab", "abc" })
+  void shortInput(String text) {
+    var input = new ByteArrayInputStream(text.getBytes(StandardCharsets.UTF_8));
+    try (var subject = CsvRecordReader.of(input)) {
+      assertEquals(!text.isEmpty(), subject.readHeaders());
+      assertEquals(text.isEmpty() ? List.of() : List.of(text), subject.headers());
     }
   }
 }
